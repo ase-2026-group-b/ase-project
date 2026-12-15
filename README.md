@@ -59,6 +59,23 @@ cd deploy && docker compose up -d --build # production-like stack
 PostgreSQL data of the production-like stack is kept in the named volume `postgres-data`, so it
 survives container replacement.
 
+## Docker images
+
+After evrey merge to `main`, the CI pipeline builds the backend and frontend images and publishes
+them to the GitHub Container Registry:
+
+- `ghcr.io/ase-2026-group-b/ase-project-backend`
+- `ghcr.io/ase-2026-group-b/ase-project-frontend`
+
+Each image is tagged with the commit (`sha-<short commit hash>`) and `latest`.
+
+```bash
+cd deploy
+docker compose pull && docker compose up -d                   # run the latest images
+IMAGE_TAG=sha-1a2b3c4 docker compose up -d                    # run (or roll back to) a specific version
+docker compose up -d --build                                  # build the images locally instead
+```
+
 ## Workflow
 
 - Work on feature branches, merge into `main` only through pull requests.
