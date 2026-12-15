@@ -12,7 +12,7 @@ Closes #
 
 - [ ] Tests added or updated and passing locally
 - [ ] Documentation / ADR updated if needed
-- [ ] Meets the [Definition of Done](../DEFINITION_OF_DONE.md)
+- [ ] Meets the [Definition of Done](https://github.com/ase-2026-group-b/ase-project/blob/main/DEFINITION_OF_DONE.md)
 
 ## AI disclosure
 
