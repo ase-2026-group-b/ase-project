@@ -1,0 +1,16 @@
+# Local environment files (secrets) – use deploy/.env.example as template
+.env
+!.env.example
+
+# IDEs
+.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Root helper scripts
+/node_modules/
