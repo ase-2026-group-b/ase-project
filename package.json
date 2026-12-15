@@ -1,0 +1,20 @@
+{
+  "name": "ase-project",
+  "private": true,
+  "description": "Helper scripts for local development (see README)",
+  "scripts": {
+    "setup": "npm install && npm --prefix frontend ci",
+    "dev": "concurrently --kill-others --names backend,frontend --prefix-colors blue,magenta \"npm:dev:backend\" \"npm:dev:frontend\"",
+    "dev:backend": "node scripts/mvnw.mjs spring-boot:run",
+    "dev:frontend": "npm --prefix frontend start",
+    "test": "npm run test:backend && npm run test:frontend",
+    "test:backend": "node scripts/mvnw.mjs verify",
+    "test:frontend": "npm --prefix frontend test -- --watch=false",
+    "prod:up": "docker compose -f deploy/docker-compose.yml up -d --build",
+    "prod:down": "docker compose -f deploy/docker-compose.yml down",
+    "prod:logs": "docker compose -f deploy/docker-compose.yml logs -f"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}
