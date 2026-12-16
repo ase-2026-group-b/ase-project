@@ -26,6 +26,6 @@ export class Account {
 
   protected logout(): void {
     this.auth.logout();
-    this.router.navigate(['/login']);
+    void this.router.navigate(['/login']);
   }
 }
