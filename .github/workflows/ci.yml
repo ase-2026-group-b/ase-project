@@ -69,7 +69,8 @@ jobs:
 
       - name: Build and test
         run: |
-          chmod +x ./gradlew ./gradlew testDebugUnitTest assembleDebug
+          chmod +x ./gradlew 
+          ./gradlew testDebugUnitTest assembleDebug
       - name: Upload APK
         uses: actions/upload-artifact@v7
         with:
