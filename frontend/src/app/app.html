@@ -1,13 +1,14 @@
-<main class="container">
-  <h1>ASE Project</h1>
-  <p class="status" data-testid="backend-status">
+<mat-toolbar>
+  <span>ASE Project</span>
+  <span class="spacer"></span>
+  <small data-testid="backend-status">
     Backend:
     @switch (backendStatus()) {
-      @case ('ok') { <span class="ok">ok</span> }
-      @case ('unreachable') { <span class="error">unreachable</span> }
-      @default { <span>checking…</span> }
+      @case ('ok') { ok }
+      @case ('unreachable') { unreachable }
+      @default { checking… }
     }
-  </p>
-</main>
+  </small>
+</mat-toolbar>
 
 <router-outlet />
