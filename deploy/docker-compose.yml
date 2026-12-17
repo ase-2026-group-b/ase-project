@@ -17,6 +17,7 @@ services:
     restart: unless-stopped
 
   backend:
+    image: ghcr.io/ase-2026-group-b/ase-project-backend:${IMAGE_TAG:-latest}
     build: ../backend
     environment:
       DB_URL: jdbc:postgresql://postgres:5432/${DB_NAME:-ase}
@@ -29,6 +30,7 @@ services:
     restart: unless-stopped
 
   frontend:
+    image: ghcr.io/ase-2026-group-b/ase-project-frontend:${IMAGE_TAG:-latest}
     build: ../frontend
     ports:
       - "${HTTP_PORT:-8080}:80"
