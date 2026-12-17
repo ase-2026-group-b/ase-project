@@ -1,0 +1,8 @@
+package at.aau.ase.user;
+
+public class EmailAlreadyUsedException extends RuntimeException {
+
+    public EmailAlreadyUsedException(String email) {
+        super("Email is already registered: " + email);
+    }
+}

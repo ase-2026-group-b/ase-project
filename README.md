@@ -76,6 +76,24 @@ IMAGE_TAG=sha-1a2b3c4 docker compose up -d                    # run (or roll bac
 docker compose up -d --build                                  # build the images locally instead
 ```
 
+## API
+
+The REST API is documented with OpenAPI. With the backend running, open the Swagger UI at
+<http://localhost:8080/swagger-ui/index.html> (also reachable through the frontend URL).
+
+| Endpoint | Description |
+|----------|-------------|
+| `POST /api/auth/register` | Create an account (`email`, `password`, `firstName`, `lastName`) |
+| `POST /api/auth/login` | Log in with `email` and `password`, returns an `accessToken` (JWT) |
+| `GET /api/me` | Account of the logged-in user, requires `Authorization: Bearer <token>` |
+
+## Backend architecture
+
+The backend is a layered monolith, packaged by feature: each feature package (e.g. `user/`)
+contains its controller (presentation), service (business rules), repository and entity (data
+access). DTOs are used only at the API boundary; repositories work with entities. Cross-cutting
+technical code lives in `security/` and `common/`.
+
 ## Workflow
 
 - Work on feature branches, merge into `main` only through pull requests.
