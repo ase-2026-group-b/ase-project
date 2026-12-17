@@ -22,6 +22,7 @@ services:
       DB_URL: jdbc:postgresql://postgres:5432/${DB_NAME:-ase}
       DB_USER: ${DB_USER:-ase}
       DB_PASSWORD: ${DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET must be set}
     depends_on:
       postgres:
         condition: service_healthy

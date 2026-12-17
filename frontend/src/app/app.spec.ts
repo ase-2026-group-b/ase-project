@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { of } from 'rxjs';
 import { App } from './app';
 import { BackendStatus, PingService } from './core/ping.service';
@@ -7,7 +8,7 @@ describe('App', () => {
   async function renderWithStatus(status: BackendStatus): Promise<HTMLElement> {
     await TestBed.configureTestingModule({
       imports: [App],
-      providers: [{ provide: PingService, useValue: { checkBackend: () => of(status) } }],
+      providers: [provideRouter([]), { provide: PingService, useValue: { checkBackend: () => of(status) } }],
     }).compileComponents();
 
     const fixture = TestBed.createComponent(App);
