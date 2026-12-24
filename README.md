@@ -102,4 +102,3 @@ technical code lives in `security/` and `common/`.
 - A change is done when it meets the [Definition of Done](DEFINITION_OF_DONE.md).
 - Record substantial AI usage in [AI_USAGE.md](AI_USAGE.md) and add the commit trailer
   `Assisted-by: <tool> (<model>)`.
-
