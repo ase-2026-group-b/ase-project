@@ -80,6 +80,12 @@ class UserServiceTest {
                 .isInstanceOf(InvalidCredentialsException.class);
     }
 
+    @Test
+    void searchIgnoresTooShortQueries() {
+        assertThat(userService.search(1L, " a ")).isEmpty();
+        verify(userRepository, never()).searchByName(any(), any(), any());
+    }
+
     private User existingUser(String email, String password) {
         User user = new User(email, passwordEncoder.encode(password), "Anna", "Muster");
         when(userRepository.findByEmail(email)).thenReturn(Optional.of(user));

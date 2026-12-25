@@ -9,5 +9,21 @@ export const routes: Routes = [
   { path: 'login', component: Login },
   { path: 'register', component: Register },
   { path: 'account', component: Account, canActivate: [authGuard] },
+  // Loaded on demand to keep the initial download small
+  {
+    path: 'contacts',
+    loadComponent: () => import('./contacts/contacts').then((m) => m.Contacts),
+    canActivate: [authGuard],
+  },
+  {
+    path: 'messages',
+    loadComponent: () => import('./messaging/messages').then((m) => m.Messages),
+    canActivate: [authGuard],
+  },
+  {
+    path: 'messages/:conversationId',
+    loadComponent: () => import('./messaging/messages').then((m) => m.Messages),
+    canActivate: [authGuard],
+  },
   { path: '**', redirectTo: '' },
 ];

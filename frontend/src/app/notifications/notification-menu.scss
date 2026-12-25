@@ -1,0 +1,8 @@
+/* Highlights notifications the user has not opened yet; Material reads the weight from a variable */
+[mat-menu-item] {
+  --mat-menu-item-label-text-weight: 400;
+
+  &.unread {
+    --mat-menu-item-label-text-weight: 700;
+  }
+}

@@ -1,6 +1,17 @@
 <mat-toolbar>
   <span>ASE Project</span>
+  <!-- Navigation and notifications are only useful for logged-in users -->
+  @if (loggedIn()) {
+    <nav>
+      <a mat-button routerLink="/contacts">Contacts</a>
+      <a mat-button routerLink="/messages">Messages</a>
+      <a mat-button routerLink="/account">Account</a>
+    </nav>
+  }
   <span class="spacer"></span>
+  @if (loggedIn()) {
+    <app-notification-menu />
+  }
   <small data-testid="backend-status">
     Backend:
     @switch (backendStatus()) {

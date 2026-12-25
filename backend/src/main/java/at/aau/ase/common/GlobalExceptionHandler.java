@@ -1,5 +1,9 @@
 package at.aau.ase.common;
 
+import at.aau.ase.contact.ContactAlreadyExistsException;
+import at.aau.ase.contact.ContactNotFoundException;
+import at.aau.ase.contact.InvalidContactRequestException;
+import at.aau.ase.messaging.ConversationNotFoundException;
 import at.aau.ase.user.EmailAlreadyUsedException;
 import at.aau.ase.user.InvalidCredentialsException;
 import at.aau.ase.user.UserNotFoundException;
@@ -28,5 +32,21 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(UserNotFoundException.class)
     public ProblemDetail handleUserNotFound(UserNotFoundException exception) {
         return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, exception.getMessage());
+    }
+
+    /** Also used when the resource exists but belongs to other users, so its existence is not revealed. */
+    @ExceptionHandler({ContactNotFoundException.class, ConversationNotFoundException.class})
+    public ProblemDetail handleNotFound(RuntimeException exception) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, exception.getMessage());
+    }
+
+    @ExceptionHandler(ContactAlreadyExistsException.class)
+    public ProblemDetail handleContactAlreadyExists(ContactAlreadyExistsException exception) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, exception.getMessage());
+    }
+
+    @ExceptionHandler(InvalidContactRequestException.class)
+    public ProblemDetail handleInvalidContactRequest(InvalidContactRequestException exception) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, exception.getMessage());
     }
 }
