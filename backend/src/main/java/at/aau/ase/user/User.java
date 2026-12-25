@@ -64,6 +64,11 @@ public class User {
         return lastName;
     }
 
+    /** Name as shown to other users. */
+    public String getFullName() {
+        return firstName + " " + lastName;
+    }
+
     public Instant getCreatedAt() {
         return createdAt;
     }

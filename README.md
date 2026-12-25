@@ -59,6 +59,8 @@ cd deploy && docker compose up -d --build # production-like stack
 PostgreSQL data of the production-like stack is kept in the named volume `postgres-data`, so it
 survives container replacement.
 
+The web fronted in dev can be accessed via http://localhost:4200/
+
 ## Docker images
 
 After evrey merge to `main`, the CI pipeline builds the backend and frontend images and publishes
@@ -86,6 +88,35 @@ The REST API is documented with OpenAPI. With the backend running, open the Swag
 | `POST /api/auth/register` | Create an account (`email`, `password`, `firstName`, `lastName`) |
 | `POST /api/auth/login` | Log in with `email` and `password`, returns an `accessToken` (JWT) |
 | `GET /api/me` | Account of the logged-in user, requires `Authorization: Bearer <token>` |
+| `GET /api/users?query=<name>` | Find other users by name|
+| `GET /api/contacts` | Accepted contacts and open contact requests |
+| `POST /api/contacts` | Send a contact request to (`userId`) |
+| `POST /api/contacts/{id}/accept` | Accept a received request and creates the conversation |
+| `DELETE /api/contacts/{id}` | Decline a received or withdraw a sent request |
+| `GET /api/conversations` | Own conversations with last message and unread count |
+| `GET /api/conversations/{id}/messages` | Message history, 50 per page (`before=<message id>` for older messages) |
+| `POST /api/conversations/{id}/messages` | Send a message with (`content`) |
+| `POST /api/conversations/{id}/read` | Mark a conversation as read |
+| `GET /api/notifications` | Newest notifications of the logged-in user |
+| `POST /api/notifications/{id}/read`, `POST /api/notifications/read-all` | Mark notifications as read |
+
+All endpoints except register and login require the `Authorization` header.
+
+### Real-time updates
+
+New messages and notifications are pushed with STOMP over WebSocket
+(see [ADR-0003](docs/adr/0003-realtime-messaging.md)).
+Clients connect to `/api/ws`, send the header `Authorization:
+Bearer <token>` in the STOMP `CONNECT` frame and subscribe to
+`/user/queue/messages` and `/user/queue/notifications`.
+The connection is receive-only.
+
+### Extension points for the application feature
+
+- `ConversationService.create(users)` opens a private conversation, between an applicant and
+  all members of the recruiting team. Only these participants can read and write it.
+- `NotificationService.notifyUser(applicantId, APPLICATION_STATUS_CHANGED, text, applicationId)`
+  notifies the applicant privately about a status change.
 
 ## Backend architecture
 

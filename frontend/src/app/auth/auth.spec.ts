@@ -29,6 +29,7 @@ describe('Auth', () => {
 
     expect(auth.getToken()).toBe('token-for-anna');
     expect(auth.isLoggedIn()).toBe(true);
+    expect(auth.loggedIn()).toBe(true);
   });
 
   it('removes the token on logout', () => {
@@ -37,5 +38,6 @@ describe('Auth', () => {
     auth.logout();
 
     expect(auth.isLoggedIn()).toBe(false);
+    expect(auth.loggedIn()).toBe(false);
   });
 });

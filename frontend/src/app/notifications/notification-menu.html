@@ -1,0 +1,29 @@
+<button
+  mat-icon-button
+  aria-label="Notifications"
+  data-testid="notifications"
+  [matMenuTriggerFor]="menu"
+  [matBadge]="notifications.unreadCount()"
+  [matBadgeHidden]="notifications.unreadCount() === 0"
+>
+  <mat-icon fontSet="material-symbols-outlined">notifications</mat-icon>
+</button>
+
+<mat-menu #menu="matMenu">
+  @if (notifications.unreadCount() > 0) {
+    <button mat-menu-item (click)="notifications.markAllRead()">Mark all as read</button>
+  }
+  @for (notification of notifications.items(); track notification.id) {
+    <button
+      mat-menu-item
+      data-testid="notification"
+      [class.unread]="!notification.read"
+      (click)="open(notification)"
+    >
+      {{ notification.text }}<br />
+      <small>{{ notification.createdAt | date: 'short' }}</small>
+    </button>
+  } @empty {
+    <button mat-menu-item disabled>No notifications</button>
+  }
+</mat-menu>

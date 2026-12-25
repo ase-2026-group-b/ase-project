@@ -5,6 +5,8 @@ import { App } from './app';
 import { BackendStatus, PingService } from './core/ping.service';
 
 describe('App', () => {
+  beforeEach(() => localStorage.clear());
+
   async function renderWithStatus(status: BackendStatus): Promise<HTMLElement> {
     await TestBed.configureTestingModule({
       imports: [App],
@@ -19,6 +21,11 @@ describe('App', () => {
   it('shows ok when the backend is reachable', async () => {
     const page = await renderWithStatus('ok');
     expect(page.querySelector('[data-testid="backend-status"]')?.textContent).toContain('ok');
+  });
+
+  it('hides the navigation when nobody is logged in', async () => {
+    const page = await renderWithStatus('ok');
+    expect(page.querySelector('nav')).toBeNull();
   });
 
   it('shows unreachable when the backend is down', async () => {

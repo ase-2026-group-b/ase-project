@@ -1,14 +1,20 @@
 package at.aau.ase.user;
 
 import at.aau.ase.security.JwtService;
+import org.springframework.data.domain.Limit;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
 import java.util.Locale;
 
 @Service
 public class UserService {
+
+    /** Shorter queries would list almost every user of the platform. */
+    private static final int MIN_SEARCH_LENGTH = 2;
+    private static final int MAX_SEARCH_RESULTS = 20;
 
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
@@ -48,6 +54,16 @@ public class UserService {
     public User getUser(Long id) {
         return userRepository.findById(id)
                 .orElseThrow(() -> new UserNotFoundException(id));
+    }
+
+    /** Finds other users by name; queries that are too short return no result. */
+    @Transactional(readOnly = true)
+    public List<User> search(Long searchingUserId, String query) {
+        String name = query.trim();
+        if (name.length() < MIN_SEARCH_LENGTH) {
+            return List.of();
+        }
+        return userRepository.searchByName(name, searchingUserId, Limit.of(MAX_SEARCH_RESULTS));
     }
 
     private String normalize(String email) {

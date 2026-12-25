@@ -1,0 +1,60 @@
+<main>
+  <!-- All conversations, the most recently used first -->
+  <aside>
+    @for (conversation of conversations(); track conversation.id) {
+      <a
+        class="conversation"
+        data-testid="conversation"
+        [class.selected]="conversation.id === selectedId()"
+        [routerLink]="['/messages', conversation.id]"
+      >
+        <span class="name">{{ title(conversation) }}</span>
+        @if (conversation.unreadCount > 0) {
+          <span class="unread" data-testid="unread">{{ conversation.unreadCount }}</span>
+        }
+        <small>{{ conversation.lastMessage?.content ?? 'No messages yet' }}</small>
+      </a>
+    }
+  </aside>
+
+  <!-- History and input of the selected conversation -->
+  <section>
+    @if (selected(); as conversation) {
+      <h2>{{ title(conversation) }}</h2>
+
+      <div class="history" #history>
+        @if (hasOlder()) {
+          <button mat-button (click)="loadOlder()">Load older messages</button>
+        }
+        @for (message of messages(); track message.id) {
+          <div class="message" data-testid="message" [class.own]="isOwn(message, conversation)">
+            <p>{{ message.content }}</p>
+            <small>
+              {{ senderName(message, conversation) }}, {{ message.createdAt | date: 'short' }}
+            </small>
+          </div>
+        }
+      </div>
+
+      <form (submit)="$event.preventDefault(); send()">
+        <mat-form-field subscriptSizing="dynamic">
+          <mat-label>Message</mat-label>
+          <textarea
+            matInput
+            rows="2"
+            maxlength="4000"
+            [formControl]="draft"
+            (keydown.enter)="onEnter($event)"
+          ></textarea>
+        </mat-form-field>
+        <button mat-flat-button type="submit" [disabled]="!canSend()">Send</button>
+      </form>
+    } @else {
+      <p>Select a conversation to read and write messages.</p>
+    }
+
+    @if (errorMessage()) {
+      <p class="error" data-testid="error">{{ errorMessage() }}</p>
+    }
+  </section>
+</main>
